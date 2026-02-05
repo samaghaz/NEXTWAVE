@@ -1,0 +1,88 @@
+.logo {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-weight: 900;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: 0.02em;
+}
+
+.the {
+    color: white;
+    font-size: inherit;
+    font-style: normal;
+    text-transform: uppercase;
+    padding-top: 0.3em;
+    -webkit-text-stroke: 1px #3D7373;
+    text-stroke: 1px #3D7373;
+}
+
+.boxWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    align-items: flex-start;
+}
+
+.next,
+.wave {
+    color: white;
+    font-style: italic;
+    text-transform: uppercase;
+    padding: 0.35em 0.8em;
+    border-radius: 0.4em;
+    display: block;
+    font-weight: 900;
+}
+
+.next {
+    background: #E64C6E;
+    box-shadow: 0 3px 10px rgba(230, 76, 110, 0.35);
+    margin-left: 0;
+}
+
+.wave {
+    background: #3D7373;
+    box-shadow: 0 3px 10px rgba(61, 115, 115, 0.35);
+    margin-left: 3em;
+}
+
+/* Size variations */
+.small {
+    font-size: 1.25rem;
+}
+
+.small .the {
+    font-size: 1.25rem;
+}
+
+.small .next,
+.small .wave {
+    font-size: 1.25rem;
+}
+
+.medium {
+    font-size: 1.75rem;
+}
+
+.medium .the {
+    font-size: 1.75rem;
+}
+
+.medium .next,
+.medium .wave {
+    font-size: 1.75rem;
+}
+
+.large {
+    font-size: 3rem;
+}
+
+.large .the {
+    font-size: 3rem;
+}
+
+.large .next,
+.large .wave {
+    font-size: 3rem;
+}

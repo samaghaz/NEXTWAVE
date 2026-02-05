@@ -1,27 +1,83 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ========================================= */
+  /*        THEME: NEXT WAVE (PRO)             */
+  /* ========================================= */
+
+  /* --- BRAND COLORS --- */
+  /* Deep Teal (Primary) - Professional, Grounded */
+  --primary: 180 41% 25%;
+  /* #255a5a */
+  --primary-foreground: 0 0% 100%;
+
+  /* Vibrant Salmon (Secondary) - Energetic, Modern Accent */
+  --secondary: 350 76% 64%;
+  /* #ec5d77 */
+  --secondary-foreground: 0 0% 100%;
+
+  /* --- BASES --- */
+  /* Clean White Background */
+  --background: 0 0% 100%;
+
+  /* Dark Teal for Text - Softer/Richer than pure black */
+  --foreground: 180 40% 15%;
+
+  /* --- UI & SURFACE --- */
+  --card: 0 0% 100%;
+  --card-foreground: 180 40% 15%;
+
+  --muted: 180 10% 96%;
+  --muted-foreground: 180 15% 50%;
+
+  --accent: 180 10% 96%;
+  --accent-foreground: 180 41% 25%;
+
+  /* Functional Colors */
+  --destructive: 350 76% 60%;
+  /* Using the branch pink/red for errors */
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 180 10% 90%;
+  --input: 180 10% 90%;
+  --ring: 180 41% 25%;
+
+  --radius: 0.75rem;
+
+  /* --- SHADOWS (Tinted with Primary) --- */
+  --shadow-sm: 0 1px 2px 0 rgb(37 90 90 / 0.05);
+  --shadow: 0 4px 6px -1px rgb(37 90 90 / 0.1), 0 2px 4px -2px rgb(37 90 90 / 0.1);
+  --shadow-lg: 0 20px 25px -5px rgb(37 90 90 / 0.1), 0 8px 10px -6px rgb(37 90 90 / 0.1);
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Dark Mode: Deep Ocean (Professional) */
+    --background: 180 45% 8%;
+    --foreground: 180 20% 95%;
+
+    --card: 180 40% 12%;
+    --card-foreground: 180 20% 95%;
+
+    --primary: 180 41% 45%;
+    --primary-foreground: 180 45% 10%;
+
+    --secondary: 350 76% 64%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 180 30% 15%;
+    --muted-foreground: 180 20% 70%;
+
+    --accent: 180 30% 15%;
+    --accent-foreground: 180 20% 95%;
+
+    --destructive: 350 60% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 30% 20%;
+    --input: 180 30% 20%;
+    --ring: 180 41% 45%;
   }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
@@ -30,13 +86,35 @@ body {
   margin: 0;
 }
 
+body {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  background-image: none;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  outline: none;
+}
+
+::selection {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
 }

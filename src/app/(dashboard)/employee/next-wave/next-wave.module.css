@@ -1,0 +1,318 @@
+.container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    /* Reduced back significantly */
+}
+
+.heroSection {
+    position: relative;
+    padding: 0;
+    margin-bottom: 2rem;
+    color: #0f172a;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    background: transparent;
+    overflow: hidden;
+}
+
+.heroHidden {
+    max-height: 0;
+    opacity: 0;
+    margin-bottom: 0;
+    padding: 0;
+    transform: translateY(-10px);
+}
+
+.heroVisible {
+    max-height: 600px;
+    opacity: 1;
+    transform: translateY(0);
+    padding: 1.5rem 0 3rem 0;
+    /* Reduced top padding */
+}
+
+.whatIsTrigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #3D7373;
+    /* Teal */
+    margin-top: 1rem;
+    user-select: none;
+    transition: all 0.2s ease;
+    padding: 0.5rem 1rem 0.5rem 0;
+    border-radius: 8px;
+}
+
+.whatIsTrigger:hover {
+    color: #2a5252;
+    transform: translateX(4px);
+}
+
+.badgeWrapper {
+    margin-bottom: 1.5rem;
+}
+
+.programBadge {
+    background: #e7506b;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 900;
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    text-transform: uppercase;
+    display: inline-block;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 12px rgba(231, 80, 107, 0.3);
+}
+
+.heroContentRow {
+    display: block;
+    /* No longer a grid */
+    background: linear-gradient(to right, #ffffff, #f1f8f9);
+    padding: 3rem;
+    border-radius: 4px;
+    border-left: 6px solid #3D7373;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+}
+
+.programDescription {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: #1e293b;
+    font-weight: 500;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.uploadBtn {
+    background: #0f172a;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    cursor: pointer;
+    transition: all 0.2s;
+    /* Removed absolute positioning */
+}
+
+.uploadBtn:hover {
+    background: #1e293b;
+    transform: translateY(-2px);
+}
+
+.uploadZone {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 3rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    transition: all 0.2s;
+}
+
+.uploadZone.active {
+    background: #eff6ff;
+    border-color: #3b82f6;
+}
+
+.uploadIcon {
+    color: #64748b;
+    margin-bottom: 1rem;
+}
+
+.fileLabel {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: all 0.2s;
+}
+
+.fileLabel:hover {
+    border-color: #0f172a;
+}
+
+.hint {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-top: 1rem;
+}
+
+.searchBar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: white;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+.searchBar input {
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+.sectionTitle {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-left: 4px solid #0f172a;
+    padding-left: 1rem;
+}
+
+.gridList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.docCard {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    transition: all 0.2s;
+    overflow: hidden;
+}
+
+.docCard:hover {
+    border-color: #cbd5e1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.previewContainer {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    /* Tiny bit more cut */
+    background: #f1f5f9;
+    overflow: hidden;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.pdfPreview {
+    width: 100%;
+    height: 100%;
+    /* Match container */
+    border: none;
+    pointer-events: none;
+    background: white;
+}
+
+.previewOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+}
+
+.docInfo {
+    padding: 1rem;
+    flex: 1;
+}
+
+.docInfo h4 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.docInfo p {
+    margin: 0.25rem 0 0 0;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.empBadge {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.docActions {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0 1rem 1rem 1rem;
+    margin-top: auto;
+}
+
+.actionBtn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.actionBtn:hover {
+    border-color: #0f172a;
+    color: #0f172a;
+}
+
+.deleteBtn:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+    background: #fef2f2;
+}
+
+.emptyState {
+    text-align: center;
+    padding: 3rem;
+    color: #94a3b8;
+    background: #f8fafc;
+    border-radius: 16px;
+    border: 1px dashed #e2e8f0;
+}

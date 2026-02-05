@@ -1,0 +1,111 @@
+.container {
+    padding: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: hsl(var(--foreground));
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: hsl(var(--muted-foreground));
+    font-size: 1rem;
+}
+
+.eventGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.eventCard {
+    background: white;
+    border: 1px solid hsl(var(--border));
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: all 0.2s;
+}
+
+.eventCard:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: hsl(var(--primary) / 0.3);
+}
+
+.eventTitle {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: hsl(var(--foreground));
+    margin-bottom: 0.25rem;
+}
+
+.eventDesc {
+    font-size: 0.95rem;
+    color: hsl(var(--foreground) / 0.8);
+    line-height: 1.5;
+}
+
+.eventMeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid hsl(var(--border));
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: hsl(var(--muted-foreground));
+}
+
+.metaItem svg {
+    color: hsl(var(--primary));
+}
+
+.emptyState {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem;
+    background: hsl(var(--muted) / 0.5);
+    border-radius: 20px;
+    border: 2px dashed hsl(var(--border));
+    color: hsl(var(--muted-foreground));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.loading {
+    padding: 4rem;
+    text-align: center;
+    color: hsl(var(--muted-foreground));
+}
+
+.infoBox {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: hsl(var(--primary) / 0.05);
+    border-radius: 16px;
+    border: 1px solid hsl(var(--primary) / 0.1);
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}

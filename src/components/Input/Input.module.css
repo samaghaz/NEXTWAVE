@@ -1,0 +1,45 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    width: 100%;
+}
+
+.label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+}
+
+.input {
+    height: 44px;
+    /* Standard touch target */
+    padding: 0 1rem;
+    border-radius: calc(var(--radius) - 4px);
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    width: 100%;
+    font-size: 0.925rem;
+    transition: all 0.2s ease;
+}
+
+.input:focus {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 2px hsl(var(--primary) / 0.2);
+}
+
+.hasError {
+    border-color: hsl(var(--foreground));
+}
+
+.hasError:focus {
+    box-shadow: 0 0 0 2px hsl(var(--foreground) / 0.2);
+}
+
+.error {
+    font-size: 0.75rem;
+    color: hsl(var(--foreground));
+    margin-top: 0.125rem;
+    font-weight: 500;
+}

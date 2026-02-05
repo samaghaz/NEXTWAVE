@@ -1,0 +1,115 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: calc(var(--radius) - 4px);
+    font-weight: 500;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.button:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.button:focus-visible {
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px hsl(var(--ring));
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Variants */
+.primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--ring)));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 4px 12px hsl(var(--primary) / 0.25);
+    border: 1px solid hsl(var(--primary));
+}
+
+.primary:hover:not(:disabled) {
+    box-shadow: 0 6px 16px hsl(var(--primary) / 0.35);
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+.primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.secondary {
+    background: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--accent)));
+    color: hsl(var(--secondary-foreground));
+    box-shadow: 0 4px 12px hsl(var(--secondary) / 0.25);
+    border: 1px solid hsl(var(--secondary));
+}
+
+.secondary:hover:not(:disabled) {
+    box-shadow: 0 6px 16px hsl(var(--secondary) / 0.35);
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.outline {
+    border: 1px solid hsl(var(--border));
+    background: transparent;
+    color: hsl(var(--foreground));
+}
+
+.outline:hover:not(:disabled) {
+    background: hsl(var(--accent) / 0.1);
+    border-color: hsl(var(--accent));
+}
+
+.ghost {
+    background: transparent;
+    color: hsl(var(--foreground));
+}
+
+.ghost:hover:not(:disabled) {
+    background: hsl(var(--foreground) / 0.05);
+}
+
+/* Sizes */
+.sm {
+    height: 36px;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+}
+
+.md {
+    height: 44px;
+    padding: 0 1.5rem;
+    font-size: 0.925rem;
+}
+
+.lg {
+    height: 52px;
+    padding: 0 2rem;
+    font-size: 1rem;
+}
+
+/* Loader */
+.loader {
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

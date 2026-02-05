@@ -1,0 +1,160 @@
+.cardContainer {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cardContainer:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.prefix {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #94a3b8;
+    /* Slate 400 */
+    font-style: italic;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+.titleBox {
+    padding: 0.25rem 1rem;
+    transform: skew(-10deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.titleText {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: white;
+    font-style: italic;
+    transform: skew(10deg);
+    /* Counter skew */
+    line-height: 1;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: #64748b;
+    font-weight: 500;
+    margin-top: -1rem;
+    margin-bottom: 0.5rem;
+}
+
+.pointsList {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.pointItem {
+    display: flex;
+    align-items: center;
+    /* Align icon with text */
+    gap: 0.75rem;
+}
+
+.chevrons {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.chevron {
+    width: 8px;
+    height: 12px;
+    background-color: #2dd4bf;
+    /* Teal 400 */
+    clip-path: polygon(0 0, 70% 50%, 0 100%, 30% 100%, 100% 50%, 30% 0);
+}
+
+.chevron:nth-child(2) {
+    opacity: 0.7;
+}
+
+.chevron:nth-child(3) {
+    opacity: 0.4;
+}
+
+.pointText {
+    font-size: 1rem;
+    color: #334155;
+    /* Slate 700 */
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.footer {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.whyLabel {
+    background: #db2777;
+    /* Pink 600 */
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.2rem 0.6rem;
+    width: fit-content;
+    transform: skew(-10deg);
+}
+
+.whyLabel span {
+    display: block;
+    transform: skew(10deg);
+}
+
+.whyText {
+    font-size: 0.95rem;
+    color: #475569;
+    /* Slate 600 */
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* Actions Overlay */
+.actionOverlay {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.uploadTrigger {
+    background: #f1f5f9;
+    padding: 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #64748b;
+    transition: all 0.2s;
+}
+
+.uploadTrigger:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
