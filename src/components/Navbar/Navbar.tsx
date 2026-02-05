@@ -4,7 +4,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LogOut, Home, Users, Bell, FileText, Calendar, MessageSquare } from 'lucide-react';
+import { LogOut, Home, Users, Bell, FileText, Calendar, MessageSquare, Menu, X } from 'lucide-react';
+
 import styles from './Navbar.module.css';
 
 
@@ -175,50 +176,77 @@ export const Navbar = () => {
     const displayRole = userInfo?.role === 'HR' ? 'Business Admin' : (userInfo ? 'Employee' : '');
     const initial = displayName.charAt(0);
 
+    const [isMobileOpen, setIsMobileOpen] = React.useState(false);
+
     return (
-        <nav className={styles.navbar}>
-            <div className={styles.logo}>
-                <Logo size="small" />
-            </div>
+        <>
+            {/* Mobile Menu Toggle */}
+            <button
+                className={styles.mobileToggle}
+                onClick={() => setIsMobileOpen(!isMobileOpen)}
+                aria-label="Toggle Menu"
+            >
+                {isMobileOpen ? <X size={24} /> : <Home size={24} />} {/* Using Home generic or Menu icon if available */}
+            </button>
 
-            <div className={styles.scrollArea}>
-                {navItems.map((item) => (
-                    <div key={item.href} className={styles.section}>
-                        <Link
-                            href={item.href}
-                            className={`${styles.link} ${pathname === item.href ? styles.active : ''}`}
-                        >
-                            <div className={styles.iconWrapper}>
-                                {item.icon}
-                                {item.label === 'Notifications' && notificationCount > 0 && (
-                                    <div className={styles.notificationBadge}>
-                                        {notificationCount}
-                                    </div>
-                                )}
-                                {item.label === 'Messages' && unreadMessageCount > 0 && (
-                                    <div className={styles.notificationBadge}>
-                                        {unreadMessageCount}
-                                    </div>
-                                )}
-                            </div>
-                            <span>{item.label}</span>
-                        </Link>
-                    </div>
-                ))}
-            </div>
+            {/* Backdrop Overlay */}
+            <div
+                className={`${styles.overlay} ${isMobileOpen ? styles.visible : ''}`}
+                onClick={() => setIsMobileOpen(false)}
+            />
 
-            <div className={styles.footer}>
-                <div className={styles.userProfile}>
-                    <div className={styles.userAvatar}>{initial}</div>
-                    <div className={styles.userInfo}>
-                        <span className={styles.userName}>{displayName}</span>
-                        <span className={styles.userEmail}>{displayRole}</span>
-                    </div>
+            <nav className={`${styles.navbar} ${isMobileOpen ? styles.open : ''}`}>
+                <div className={styles.logo}>
+                    <Logo size="small" />
+                    {/* Close button inside nav for convenience on mobile */}
+                    <button
+                        className={styles.closeBtn}
+                        onClick={() => setIsMobileOpen(false)}
+                    >
+                        <X size={20} />
+                    </button>
                 </div>
-                <Link href="/" className={styles.logoutBtn}>
-                    <LogOut size={16} />
-                </Link>
-            </div>
-        </nav>
+
+                <div className={styles.scrollArea}>
+                    {navItems.map((item) => (
+                        <div key={item.href} className={styles.section}>
+                            <Link
+                                href={item.href}
+                                className={`${styles.link} ${pathname === item.href ? styles.active : ''}`}
+                                onClick={() => setIsMobileOpen(false)} // Close on navigate
+                            >
+                                <div className={styles.iconWrapper}>
+                                    {item.icon}
+                                    {item.label === 'Notifications' && notificationCount > 0 && (
+                                        <div className={styles.notificationBadge}>
+                                            {notificationCount}
+                                        </div>
+                                    )}
+                                    {item.label === 'Messages' && unreadMessageCount > 0 && (
+                                        <div className={styles.notificationBadge}>
+                                            {unreadMessageCount}
+                                        </div>
+                                    )}
+                                </div>
+                                <span>{item.label}</span>
+                            </Link>
+                        </div>
+                    ))}
+                </div>
+
+                <div className={styles.footer}>
+                    <div className={styles.userProfile}>
+                        <div className={styles.userAvatar}>{initial}</div>
+                        <div className={styles.userInfo}>
+                            <span className={styles.userName}>{displayName}</span>
+                            <span className={styles.userEmail}>{displayRole}</span>
+                        </div>
+                    </div>
+                    <Link href="/" className={styles.logoutBtn}>
+                        <LogOut size={16} />
+                    </Link>
+                </div>
+            </nav>
+        </>
     );
 };
