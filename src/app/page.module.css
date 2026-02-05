@@ -270,68 +270,11 @@
 }
 
 /* ========================================= */
-/*             MOBILE RESPONSIVE             */
+/*          DESKTOP LAYOUT ENFORCED          */
 /* ========================================= */
-@media screen and (max-width: 768px) {
-  .container {
-    padding: 1.5rem 1rem;
-    height: auto;
-    min-height: 100svh;
-    /* Use SVH for mobile browsers */
-  }
-
-  .title {
-    font-size: 2.25rem;
-    gap: 0.1em;
-  }
-
-  .subtitle {
-    font-size: 1rem;
-    max-width: 100%;
-    margin-bottom: 0.5rem;
-  }
-
-  .content {
-    gap: 2rem;
-    margin-top: 2rem;
-  }
-
-  /* Blobs adjustment for mobile */
-  .blob1,
-  .blob2 {
-    width: 350px;
-    height: 350px;
-    filter: blur(60px);
-    opacity: 0.25;
-  }
-
-  .header {
-    justify-content: center;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-    /* Force stack on mobile */
-    gap: 1rem;
-  }
-
-  .card {
-    padding: 1.5rem;
-  }
-
-  .iconWrapper {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 1rem;
-  }
-
-  .card h3 {
-    font-size: 1.15rem;
-  }
-
-  .container::after {
-    /* Reduce central glow size */
-    width: 100%;
-    height: 400px;
-  }
+/* Ensure the container is at least desktop width */
+.container {
+  min-width: 1024px;
+  overflow-x: auto;
+  /* Allow horizontal scroll if needed */
 }
