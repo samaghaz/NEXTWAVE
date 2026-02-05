@@ -2,23 +2,34 @@
     display: flex;
     min-height: 100vh;
     background: hsl(var(--background));
-    min-width: 1280px;
-    /* Enforce desktop width */
-    overflow-x: auto;
+    /* Removed min-width to allow mobile scaling */
 }
 
 .main {
     flex: 1;
     margin-left: 260px;
-    /* Force sidebar space */
+    /* Width of sidebar */
     min-height: 100vh;
     transition: margin-left 0.2s;
-    min-width: 0;
-    /* Allow flex shrinking if needed, but container min-width prevents it broadly */
 }
 
 .content {
     max-width: 1200px;
     margin: 0 auto;
     padding: 2rem;
+}
+
+@media (max-width: 768px) {
+    .main {
+        margin-left: 0;
+        /* Remove margin on mobile so content fits */
+        margin-bottom: 80px;
+        /* Space for potential bottom nav or just breathing room */
+        width: 100%;
+        /* Ensure full width */
+    }
+
+    .content {
+        padding: 1.5rem;
+    }
 }
